@@ -22,7 +22,7 @@ build:
 
 requirements:
   host:
-    - python ${{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - hatchling
     - hatch-vcs
@@ -41,14 +41,14 @@ tests:
       imports:
         - conda_libmamba_solver
       pip_check: false
-      python_version: ${{ python_min }}
+      python_version: ${{ python_min }}.*
   - requirements:
       run:
-        - python ${{ python_min }}
+        - python ${{ python_min }}.*
         - conda
     script:
-      - conda create -n test --dry-run scipy --solver=libmamba
-      - CONDA_SOLVER=libmamba conda create -n test --dry-run scipy
+      - conda create -c conda-forge -n test --dry-run scipy --solver=libmamba
+      - CONDA_SOLVER=libmamba conda create -c conda-forge -n test --dry-run scipy
 
 about:
   license: BSD-3-Clause
